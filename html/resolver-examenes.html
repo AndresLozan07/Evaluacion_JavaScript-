@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exámenes disponibles - Acme School</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+
+    <header class="encabezado">
+        <h1>Acme School</h1>
+        <p>Plataforma de evaluación académica</p>
+    </header>
+
+    <main>
+
+        <h2>Exámenes disponibles</h2>
+
+        <section>
+            <div class="barra-filtros">
+                <div class="campo-filtro">
+                    <label for="buscarExamen">Buscar examen</label>
+                    <input type="search" id="buscarExamen" placeholder="Código, título o descripción" autocomplete="off">
+                </div>
+
+                <!-- Filtros nuevos -->
+                <div class="campo-filtro">
+                    <label for="filtroCategoria">Categoría</label>
+                    <select id="filtroCategoria">
+                        <option value="">Todas</option>
+                    </select>
+                </div>
+
+                <div class="campo-filtro">
+                    <label for="filtroDificultad">Dificultad</label>
+                    <select id="filtroDificultad">
+                        <option value="">Todas</option>
+                    </select>
+                </div>
+
+                <div class="campo-filtro">
+                    <label for="ordenExamenes">Ordenar por</label>
+                    <select id="ordenExamenes"></select>
+                </div>
+
+                <button type="button" id="botonLimpiarFiltrosExamenes" class="boton-secundario">Limpiar filtros</button>
+            </div>
+
+            <p id="contadorExamenes" class="contador" role="status"></p>
+        </section>
+
+        <div id="listaExamenes" class="lista-tarjetas"></div>
+
+        <p><a href="index.html">Acceso para administrativos y docentes</a></p>
+
+    </main>
+
+    <script type="module" src="../js/resolver-examenes.js"></script>
+</body>
+</html>

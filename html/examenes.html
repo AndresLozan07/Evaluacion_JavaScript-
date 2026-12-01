@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de exámenes - Acme School</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+
+    <acme-header></acme-header>
+
+    <main>
+
+        <h2>Gestión de exámenes</h2>
+
+        <p id="mensaje" class="mensaje" role="status"></p>
+
+        <section>
+            <h3 id="tituloFormularioExamen">Crear examen</h3>
+
+            <form id="formExamen" novalidate>
+
+                <input type="hidden" id="examenId">
+
+                <label for="codigo">Código</label>
+                <input type="text" id="codigo" name="codigo" required>
+
+                <label for="titulo">Título del examen</label>
+                <input type="text" id="titulo" name="titulo" required>
+
+                <label for="tiempo">Tiempo (minutos)</label>
+                <input type="number" id="tiempo" name="tiempo" min="1" required>
+
+                <label for="porcentaje">Porcentaje de aprobación</label>
+                <input type="number" id="porcentaje" name="porcentaje" min="0" max="100" required>
+
+                <label for="descripcion">Descripción del examen</label>
+                <textarea id="descripcion" name="descripcion" required></textarea>
+
+                <!-- Categoría y dificultad -->
+                <label for="categoriaExamen">Categoría (opcional)</label>
+                <input type="text" id="categoriaExamen" list="listaCategorias" maxlength="40">
+                <datalist id="listaCategorias"></datalist>
+
+                <label for="dificultadExamen">Dificultad (opcional)</label>
+                <select id="dificultadExamen">
+                    <option value="">Sin nivel</option>
+                </select>
+
+                <!-- Instrucciones para el estudiante -->
+                <label for="instrucciones">Instrucciones (opcional)</label>
+                <textarea id="instrucciones" maxlength="1000"></textarea>
+
+                <!-- Programación del examen -->
+                <label for="fechaInicio">Disponible desde (opcional)</label>
+                <input type="datetime-local" id="fechaInicio">
+
+                <label for="fechaCierre">Disponible hasta (opcional)</label>
+                <input type="datetime-local" id="fechaCierre">
+
+                <button type="submit" id="botonGuardarExamen">Guardar examen</button>
+                <button type="button" id="botonCancelarExamen" class="boton-secundario" hidden>Cancelar edición</button>
+
+            </form>
+        </section>
+
+        <section>
+            <h3>Exámenes registrados</h3>
+
+            <div class="barra-filtros">
+                <div class="campo-filtro">
+                    <label for="buscarExamen">Buscar</label>
+                    <input type="search" id="buscarExamen" placeholder="Código, título o descripción" autocomplete="off">
+                </div>
+
+                <div class="campo-filtro">
+                    <label for="filtroEstadoExamen">Mostrar</label>
+                    <select id="filtroEstadoExamen">
+                        <option value="">Todos los exámenes</option>
+                        <option value="con-preguntas">Con preguntas</option>
+                        <option value="sin-preguntas">Sin preguntas</option>
+                    </select>
+                </div>
+
+                <!-- Filtros nuevos -->
+                <div class="campo-filtro">
+                    <label for="filtroPublicacion">Estado</label>
+                    <select id="filtroPublicacion">
+                        <option value="">Todos</option>
+                    </select>
+                </div>
+
+                <div class="campo-filtro">
+                    <label for="filtroCategoria">Categoría</label>
+                    <select id="filtroCategoria">
+                        <option value="">Todas</option>
+                    </select>
+                </div>
+
+                <div class="campo-filtro">
+                    <label for="filtroDificultad">Dificultad</label>
+                    <select id="filtroDificultad">
+                        <option value="">Todas</option>
+                    </select>
+                </div>
+
+                <div class="campo-filtro">
+                    <label for="ordenExamenes">Ordenar por</label>
+                    <select id="ordenExamenes"></select>
+                </div>
+
+                <button type="button" id="botonLimpiarFiltrosExamenes" class="boton-secundario">Limpiar filtros</button>
+            </div>
+
+            <p id="contadorExamenes" class="contador" role="status"></p>
+
+            <tabla-examenes id="tablaExamenes"></tabla-examenes>
+        </section>
+
+        <!-- Esta sección aparece al crear o editar un examen -->
+        <section id="seccionPreguntas" hidden>
+            <h3>Preguntas del examen: <span id="nombreExamenActual"></span></h3>
+
+            <p id="avisoFinalizado" class="mensaje error" hidden>Examen finalizado: solo se puede consultar.</p>
+
+            <div id="listaPreguntas"></div>
+
+            <!-- Banco de preguntas reutilizables -->
+            <details class="banco-selector">
+                <summary>Agregar preguntas desde el banco</summary>
+
+                <label for="buscarBanco">Buscar en el banco</label>
+                <input type="search" id="buscarBanco" autocomplete="off">
+
+                <div id="selectorBanco" class="lista-banco"></div>
+
+                <button type="button" id="botonAgregarBanco">Agregar seleccionadas</button>
+            </details>
+
+            <form id="formPregunta" novalidate>
+
+                <input type="hidden" id="preguntaId">
+
+                <label for="pregunta">Descripción de la pregunta</label>
+                <textarea id="pregunta" name="pregunta" required></textarea>
+
+                <!-- Categoría y dificultad -->
+                <label for="categoriaPregunta">Categoría (opcional)</label>
+                <input type="text" id="categoriaPregunta" list="listaCategorias" maxlength="40">
+
+                <label for="dificultadPregunta">Dificultad (opcional)</label>
+                <select id="dificultadPregunta">
+                    <option value="">Sin nivel</option>
+                </select>
+
+                <h4>Respuestas (mínimo 2, marca la correcta)</h4>
+
+                <div class="fila-respuesta">
+                    <div class="campo">
+                        <label for="respuesta1">Respuesta 1</label>
+                        <input type="text" id="respuesta1" name="respuesta1">
+                    </div>
+                    <label class="correcta-opcion">
+                        <input type="radio" name="correcta" value="1"> Correcta
+                    </label>
+                </div>
+
+                <div class="fila-respuesta">
+                    <div class="campo">
+                        <label for="respuesta2">Respuesta 2</label>
+                        <input type="text" id="respuesta2" name="respuesta2">
+                    </div>
+                    <label class="correcta-opcion">
+                        <input type="radio" name="correcta" value="2"> Correcta
+                    </label>
+                </div>
+
+                <div class="fila-respuesta">
+                    <div class="campo">
+                        <label for="respuesta3">Respuesta 3</label>
+                        <input type="text" id="respuesta3" name="respuesta3">
+                    </div>
+                    <label class="correcta-opcion">
+                        <input type="radio" name="correcta" value="3"> Correcta
+                    </label>
+                </div>
+
+                <div class="fila-respuesta">
+                    <div class="campo">
+                        <label for="respuesta4">Respuesta 4</label>
+                        <input type="text" id="respuesta4" name="respuesta4">
+                    </div>
+                    <label class="correcta-opcion">
+                        <input type="radio" name="correcta" value="4"> Correcta
+                    </label>
+                </div>
+
+                <button type="submit" id="botonGuardarPregunta">Guardar pregunta</button>
+                <button type="button" id="botonCancelarPregunta" class="boton-secundario" hidden>Cancelar edición</button>
+
+            </form>
+        </section>
+
+    </main>
+
+    <script type="module" src="../js/examenes.js"></script>
+</body>
+</html>

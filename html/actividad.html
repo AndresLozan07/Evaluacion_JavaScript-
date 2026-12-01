@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de actividad - Acme School</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+
+    <acme-header></acme-header>
+
+    <main>
+
+        <h2>Registro de actividad administrativa</h2>
+
+        <section>
+            <label for="buscarActividad">Buscar por usuario, acción o detalle</label>
+            <input type="search" id="buscarActividad" autocomplete="off">
+
+            <p id="contadorActividad" class="contador" role="status"></p>
+
+            <ul id="listaActividad" class="lista-registros"></ul>
+        </section>
+
+    </main>
+
+    <script type="module" src="../js/pagina-actividad.js"></script>
+</body>
+</html>

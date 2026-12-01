@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de administración - Acme School</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+
+    <acme-header></acme-header>
+
+    <main>
+
+        <h2>Panel de administración</h2>
+
+        <p>Hola, <strong id="saludo"></strong>.</p>
+
+        <section>
+            <h3>Resumen general</h3>
+            <div id="resumenGeneral" class="rejilla-panel"></div>
+        </section>
+
+        <section>
+            <h3>Exámenes por estado</h3>
+            <div id="resumenEstados" class="rejilla-panel"></div>
+        </section>
+
+        <section>
+            <h3>Próximos exámenes programados</h3>
+            <ul id="listaProgramados"></ul>
+        </section>
+
+        <section>
+            <h3>Últimos intentos</h3>
+            <ul id="listaUltimosIntentos"></ul>
+        </section>
+
+        <section>
+            <h3>Actividad reciente</h3>
+            <ul id="listaUltimaActividad"></ul>
+        </section>
+
+    </main>
+
+    <script type="module" src="../js/panel-admin.js"></script>
+</body>
+</html>

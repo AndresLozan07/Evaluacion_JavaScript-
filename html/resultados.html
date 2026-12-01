@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resultados - Acme School</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+
+    <acme-header></acme-header>
+
+    <main>
+
+        <h2>Resultados de los exámenes</h2>
+
+        <p id="mensaje" class="mensaje" role="status"></p>
+
+        <section>
+            <h3>Filtros</h3>
+
+            <div class="barra-filtros">
+                <div class="campo-filtro">
+                    <label for="buscarResultado">Estudiante</label>
+                    <input type="search" id="buscarResultado" placeholder="Nombre o identificación" autocomplete="off">
+                </div>
+
+                <div class="campo-filtro">
+                    <label for="filtroExamenResultado">Examen</label>
+                    <select id="filtroExamenResultado">
+                        <option value="">Todos los exámenes</option>
+                    </select>
+                </div>
+
+                <div class="campo-filtro">
+                    <label for="filtroEstadoResultado">Estado</label>
+                    <select id="filtroEstadoResultado">
+                        <option value="">Todos</option>
+                        <option value="aprobado">Aprobados</option>
+                        <option value="reprobado">Reprobados</option>
+                    </select>
+                </div>
+
+                <button type="button" id="botonLimpiarResultados" class="boton-secundario">Limpiar filtros</button>
+            </div>
+        </section>
+
+        <section>
+            <h3>Estadísticas</h3>
+
+            <panel-estadisticas id="panelEstadisticas"></panel-estadisticas>
+        </section>
+
+        <section>
+            <h3>Historial de intentos</h3>
+
+            <p id="contadorResultados" class="contador" role="status"></p>
+
+            <tabla-resultados id="tablaResultados"></tabla-resultados>
+        </section>
+
+        <section>
+            <h3>Exportar resultados</h3>
+
+            <p>Se exportan los resultados que se ven en la tabla (con los filtros aplicados).</p>
+
+            <button type="button" id="botonExportarCSV">Exportar a CSV</button>
+            <button type="button" id="botonExportarJSON">Exportar a JSON</button>
+        </section>
+
+    </main>
+
+    <script type="module" src="../js/resultados.js"></script>
+</body>
+</html>
